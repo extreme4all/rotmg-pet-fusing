@@ -281,11 +281,6 @@
                         <span class="result-label">Base Stats After Fuse</span>
                         <span class="result-value" id="resBase">-</span>
                     </div>
-
-                    <div class="result-item">
-                        <span class="result-label">Fame Per Feed</span>
-                        <span class="result-value" id="resFeed">-</span>
-                    </div>
                 </div>
             </div>
         </div>
@@ -486,20 +481,21 @@
 
         setText("resRarity", resultingRarity);
 
-        setText("resCapActual", `${actualCap} / 100`);
+        setText("resCapActual", `${actualCap} / ${theoreticalCap}`);
 
 
         const [baseA1, baseA2, baseA3] = calculateBaseStats(mainPet, catalystPet);
 
         setText("resBase", `${baseA1} / ${baseA2} / ${baseA3}`);
 
-        setText("resFeed", `${FEED_COST_PER_TIER[currentRarity]} Fame`);
-
+        
         const isBricked = actualCap < theoreticalCap;
         updateStatusBanner(isBricked);
 
         if (isBricked) {
             renderRecoveryAdvice(mainPet, catalystPet, rarityInfo);
+        } else {
+            setText("recoveryAdvice", "");
         }
 
         renderYardWarning(yardLevel, currentRarity, rarityInfo);
