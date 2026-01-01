@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RotMG Pet Fusion & Recovery Lab</title>
+
     <style>
         :root {
             --gold: #f4b400;
@@ -37,7 +38,6 @@
         h1 {
             color: var(--gold);
             text-align: center;
-            text-transform: uppercase;
             margin-bottom: 5px;
             font-weight: 800;
         }
@@ -49,16 +49,49 @@
             font-style: italic;
         }
 
+        /* =====================
+           CONFIG BAR
+           ===================== */
+
         .config-bar {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 20px;
             background: #222;
             padding: 20px;
-            border-radius: 10px;
+            border-radius: 12px;
             margin-bottom: 25px;
             border: 1px solid #444;
         }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 0.75em;
+            color: #aaa;
+            font-weight: 600;
+        }
+
+        input,
+        select {
+            width: 100%;
+            height: 44px;
+            padding: 0 12px;
+            background: #111;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 6px;
+            font-size: 1em;
+            box-sizing: border-box;
+        }
+
+        /* =====================
+           PET CARDS
+           ===================== */
 
         .flex-grid {
             display: grid;
@@ -70,7 +103,7 @@
         .pet-card {
             background: #252525;
             padding: 20px;
-            border-radius: 10px;
+            border-radius: 12px;
             border-bottom: 4px solid var(--gold);
         }
 
@@ -80,47 +113,27 @@
 
         h2 {
             margin-top: 0;
-            font-size: 1.1em;
+            font-size: 1em;
             color: var(--gold);
             border-bottom: 1px solid #444;
             padding-bottom: 10px;
         }
 
-        .input-group {
-            margin-bottom: 15px;
-        }
-
-        label {
-            display: block;
-            font-size: 0.8em;
-            color: #aaa;
-            margin-bottom: 5px;
-            font-weight: 600;
-        }
-
-        input,
-        select {
-            width: 100%;
-            padding: 12px;
-            background: #111;
-            border: 1px solid #444;
-            color: white;
-            border-radius: 5px;
-            font-size: 1em;
-        }
+        /* =====================
+           BUTTON
+           ===================== */
 
         button {
             width: 100%;
-            padding: 18px;
+            padding: 16px;
             background: var(--gold);
             border: none;
             color: black;
             font-weight: bold;
-            font-size: 1.2em;
-            border-radius: 8px;
+            font-size: 1.1em;
+            border-radius: 10px;
             cursor: pointer;
-            transition: 0.3s;
-            margin-top: 10px;
+            transition: 0.2s ease;
         }
 
         button:hover {
@@ -128,57 +141,71 @@
             transform: scale(1.02);
         }
 
+        /* =====================
+           RESULTS
+           ===================== */
+
         #results {
             margin-top: 30px;
             display: none;
         }
 
         .status-header {
-            padding: 20px;
-            border-radius: 10px;
+            padding: 18px;
+            border-radius: 12px;
             margin-bottom: 20px;
             text-align: center;
-            font-size: 1.2em;
+            font-size: 1.15em;
             font-weight: bold;
+        }
+
+        .results-card {
+            background: #202020;
+            border: 1px solid #333;
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .result-item {
+            background: #111;
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+
+        .result-label {
+            font-size: 0.7em;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .result-value {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: var(--gold);
         }
 
         .fix-box {
             background: #2c1a1a;
             border: 1px solid var(--red);
             color: #ffb3b3;
-            padding: 20px;
-            border-radius: 10px;
+            padding: 18px;
+            border-radius: 12px;
             margin-top: 20px;
         }
 
         .fix-box h3 {
             margin-top: 0;
             color: var(--red);
-        }
-
-        .grid-stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
-        .stat-item {
-            background: #111;
-            padding: 15px;
-            border-radius: 8px;
-            border: 1px solid #333;
-        }
-
-        .stat-label {
-            font-size: 0.8em;
-            color: #888;
-            display: block;
-        }
-
-        .stat-value {
-            font-size: 1.2em;
-            font-weight: bold;
-            color: var(--gold);
         }
 
         .highlight {
@@ -188,23 +215,23 @@
 </head>
 
 <body>
-
     <div class="container">
         <h1>Pet Fusion & Recovery</h1>
-        <div class="subtitle">"Never brick a pet again" — According to Sebchoof logic</div>
+        <div class="subtitle">"Never brick a pet again"</div>
 
         <div class="config-bar">
             <div class="input-group">
-                <label>CURRENT RARITY</label>
+                <label>Current Rarity</label>
                 <select id="raritySelect" onchange="autoFillMax()">
-                    <option value="common">Common (Fusing to Uncommon)</option>
-                    <option value="uncommon">Uncommon (Fusing to Rare)</option>
-                    <option value="rare">Rare (Fusing to Legendary)</option>
-                    <option value="legendary">Legendary (Fusing to Divine)</option>
+                    <option value="common">Common → Uncommon</option>
+                    <option value="uncommon">Uncommon → Rare</option>
+                    <option value="rare">Rare → Legendary</option>
+                    <option value="legendary">Legendary → Divine</option>
                 </select>
             </div>
+
             <div class="input-group">
-                <label>PET YARD LEVEL</label>
+                <label>Pet Yard Level</label>
                 <select id="yardSelect">
                     <option value="1">Common Yard</option>
                     <option value="2">Uncommon Yard</option>
@@ -217,231 +244,267 @@
 
         <div class="flex-grid">
             <div class="pet-card">
-                <h2>RECIPIENT (Main Pet)</h2>
-                <div class="input-group"><label>Ability 1 Level</label><input type="number" id="p1a1" value="30"></div>
-                <div class="input-group"><label>Ability 2 Level</label><input type="number" id="p1a2" value="1"></div>
-                <div class="input-group"><label>Ability 3 Level</label><input type="number" id="p1a3" value="1"></div>
+                <h2>Recipient (Main Pet)</h2>
+                <div class="input-group"><label>Ability 1</label><input type="number" id="p1a1" value="30"></div>
+                <div class="input-group"><label>Ability 2</label><input type="number" id="p1a2" value="1"></div>
+                <div class="input-group"><label>Ability 3</label><input type="number" id="p1a3" value="1"></div>
             </div>
+
             <div class="pet-card catalyst">
-                <h2>CATALYST (Consumed)</h2>
-                <div class="input-group"><label>Ability 1 Level</label><input type="number" id="p2a1" value="30"></div>
-                <div class="input-group"><label>Ability 2 Level</label><input type="number" id="p2a2" value="1"></div>
-                <div class="input-group"><label>Ability 3 Level</label><input type="number" id="p2a3" value="1"></div>
+                <h2>Catalyst (Consumed)</h2>
+                <div class="input-group"><label>Ability 1</label><input type="number" id="p2a1" value="30"></div>
+                <div class="input-group"><label>Ability 2</label><input type="number" id="p2a2" value="1"></div>
+                <div class="input-group"><label>Ability 3</label><input type="number" id="p2a3" value="1"></div>
             </div>
         </div>
 
-        <button onclick="calculate()">ANALYZE FUSION</button>
+        <button onclick="calculate()">Analyze Fusion</button>
 
         <div id="results">
             <div id="statusBanner" class="status-header"></div>
 
             <div id="recoveryAdvice"></div>
 
-            <div class="grid-stats">
-                <div class="stat-item"><span class="stat-label">Resulting Rarity</span><span class="stat-value"
-                        id="resRarity">-</span></div>
-                <div class="stat-item"><span class="stat-label">Actual Max Level</span><span class="stat-value"
-                        id="resCapActual">-</span></div>
-                <div class="stat-item"><span class="stat-label">Base Stats After Fuse</span><span class="stat-value"
-                        id="resBase">-</span></div>
-                <div class="stat-item"><span class="stat-label">Fame Per Feed (New Tier)</span><span class="stat-value"
-                        id="resFeed">-</span></div>
+            <div class="results-card">
+                <div class="results-grid">
+                    <div class="result-item">
+                        <span class="result-label">Resulting Rarity</span>
+                        <span class="result-value" id="resRarity">-</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Actual Max Level</span>
+                        <span class="result-value" id="resCapActual">-</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Base Stats After Fuse</span>
+                        <span class="result-value" id="resBase">-</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Fame Per Feed</span>
+                        <span class="result-value" id="resFeed">-</span>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <script>
-        /* =========================
-           Configuration / Constants
-           ========================= */
+</body>
 
-        const RARITY_DATA = {
-            common: { id: 1, maxLevel: 30, nextMaxLevel: 50 },
-            uncommon: { id: 2, maxLevel: 50, nextMaxLevel: 70 },
-            rare: { id: 3, maxLevel: 70, nextMaxLevel: 90 },
-            legendary: { id: 4, maxLevel: 90, nextMaxLevel: 100 },
-            divine: { id: 5, maxLevel: 100, nextMaxLevel: null }
+</html>
+
+
+<script>
+    /* =========================
+       Configuration / Constants
+       ========================= */
+
+    const RARITY_DATA = {
+        common: { id: 1, maxLevel: 30, nextMaxLevel: 50 },
+        uncommon: { id: 2, maxLevel: 50, nextMaxLevel: 70 },
+        rare: { id: 3, maxLevel: 70, nextMaxLevel: 90 },
+        legendary: { id: 4, maxLevel: 90, nextMaxLevel: 100 },
+        divine: { id: 5, maxLevel: 100, nextMaxLevel: null }
+    };
+
+    const FEED_COST_PER_TIER = {
+        common: 15,
+        uncommon: 50,
+        rare: 175,
+        legendary: 625,
+        divine: 1750
+    };
+
+    const YARD_UPGRADE_COST = {
+        common: 0,
+        uncommon: 525,
+        rare: 3500,
+        legendary: 43750,
+        divine: 87500
+    };
+
+    /* =========================
+       DOM Helpers
+       ========================= */
+
+    function getValue(id) {
+        return document.getElementById(id).value;
+    }
+
+    function getNumber(id) {
+        return parseInt(getValue(id), 10) || 0;
+    }
+
+    function setText(id, text) {
+        document.getElementById(id).innerText = text;
+    }
+
+    function showElement(id) {
+        document.getElementById(id).style.display = "block";
+    }
+
+    /* =========================
+       Pet / Fame Calculations
+       ========================= */
+
+    function autoFillMax() {
+        const currentRarity = getValue("raritySelect");
+        const maxLevel = RARITY_DATA[currentRarity].maxLevel;
+
+        document.getElementById("p1a1").value = maxLevel;
+        document.getElementById("p2a1").value = maxLevel;
+    }
+
+    function cumulativeFame(level) {
+        if (level <= 1) return 0;
+        return Math.round(20 * (Math.pow(1.08, level - 1) - 1) / 0.08);
+    }
+
+    function fusionBonus(rarity) {
+        return rarity === "legendary" ? 10 : 20;
+    }
+
+    function calculateActualLevelCap(mainLevel, catalystLevel, rarity) {
+        const average = (mainLevel + catalystLevel) / 2;
+        return Math.floor(average + fusionBonus(rarity));
+    }
+
+    function readPet(prefix) {
+        return {
+            ability1: getNumber(`${prefix}a1`),
+            ability2: getNumber(`${prefix}a2`),
+            ability3: getNumber(`${prefix}a3`)
         };
+    }
 
-        const FEED_COST_PER_TIER = {
-            common: 15,
-            uncommon: 50,
-            rare: 175,
-            legendary: 625,
-            divine: 1750
-        };
+    function calculateBaseStats(mainPet, catalystPet) {
+        return [
+            Math.floor((mainPet.ability1 + catalystPet.ability1) / 2),
+            Math.floor((mainPet.ability2 + catalystPet.ability2) / 2),
+            Math.floor((mainPet.ability3 + catalystPet.ability3) / 2)
+        ];
+    }
 
-        const YARD_UPGRADE_COST = {
-            common: 0,
-            uncommon: 525,
-            rare: 3500,
-            legendary: 43750,
-            divine: 87500
-        };
+    /* =========================
+       UI Rendering
+       ========================= */
 
-        /* =========================
-           DOM Helpers
-           ========================= */
+    function updateStatusBanner(isBricked) {
+        const banner = document.getElementById("statusBanner");
 
-        function getValue(id) {
-            return document.getElementById(id).value;
+        if (isBricked) {
+            banner.style.backgroundColor = "rgba(255, 77, 77, 0.2)";
+            banner.style.color = "var(--red)";
+            banner.style.border = "1px solid var(--red)";
+            banner.innerText = "⚠️ FUSION ALERT: BRICKED PET DETECTED";
+        } else {
+            banner.style.backgroundColor = "rgba(46, 204, 113, 0.2)";
+            banner.style.color = "var(--green)";
+            banner.style.border = "1px solid var(--green)";
+            banner.innerText = "✅ OPTIMAL FUSION: NO BRICK RISK";
+        }
+    }
+
+    function renderRecoveryAdvice(mainPet, catalystPet, rarityInfo) {
+        const adviceBox = document.getElementById("recoveryAdvice");
+        adviceBox.innerHTML = "";
+
+        let totalFameNeeded = 0;
+        let html = `<div class="fix-box"><h3>How to Fix This:</h3><ul>`;
+
+        if (mainPet.ability1 < rarityInfo.maxLevel) {
+            const diff = cumulativeFame(rarityInfo.maxLevel) - cumulativeFame(mainPet.ability1);
+            totalFameNeeded += diff;
+            html += `<li>Feed <b>Recipient Pet</b> to level <b>${rarityInfo.maxLevel}</b> (+${diff.toLocaleString()} FP)</li>`;
         }
 
-        function getNumber(id) {
-            return parseInt(getValue(id), 10) || 0;
+        if (catalystPet.ability1 < rarityInfo.maxLevel) {
+            const diff = cumulativeFame(rarityInfo.maxLevel) - cumulativeFame(catalystPet.ability1);
+            totalFameNeeded += diff;
+            html += `<li>Feed <b>Catalyst Pet</b> to level <b>${rarityInfo.maxLevel}</b> (+${diff.toLocaleString()} FP)</li>`;
         }
 
-        function setText(id, text) {
-            document.getElementById(id).innerText = text;
-        }
-
-        function showElement(id) {
-            document.getElementById(id).style.display = "block";
-        }
-
-        /* =========================
-           Pet / Fame Calculations
-           ========================= */
-
-        function autoFillMax() {
-            const currentRarity = getValue("raritySelect");
-            const maxLevel = RARITY_DATA[currentRarity].maxLevel;
-
-            document.getElementById("p1a1").value = maxLevel;
-            document.getElementById("p2a1").value = maxLevel;
-        }
-
-        function cumulativeFame(level) {
-            if (level <= 1) return 0;
-            return Math.round(20 * (Math.pow(1.08, level - 1) - 1) / 0.08);
-        }
-
-        function fusionBonus(rarity) {
-            return rarity === "legendary" ? 10 : 20;
-        }
-
-        function calculateActualLevelCap(mainLevel, catalystLevel, rarity) {
-            const average = (mainLevel + catalystLevel) / 2;
-            return Math.floor(average + fusionBonus(rarity));
-        }
-
-        function readPet(prefix) {
-            return {
-                ability1: getNumber(`${prefix}a1`),
-                ability2: getNumber(`${prefix}a2`),
-                ability3: getNumber(`${prefix}a3`)
-            };
-        }
-
-        /* =========================
-           UI Rendering
-           ========================= */
-
-        function updateStatusBanner(isBricked) {
-            const banner = document.getElementById("statusBanner");
-
-            if (isBricked) {
-                banner.style.backgroundColor = "rgba(255, 77, 77, 0.2)";
-                banner.style.color = "var(--red)";
-                banner.style.border = "1px solid var(--red)";
-                banner.innerText = "⚠️ FUSION ALERT: BRICKED PET DETECTED";
-            } else {
-                banner.style.backgroundColor = "rgba(46, 204, 113, 0.2)";
-                banner.style.color = "var(--green)";
-                banner.style.border = "1px solid var(--green)";
-                banner.innerText = "✅ OPTIMAL FUSION: NO BRICK RISK";
-            }
-        }
-
-        function renderRecoveryAdvice(mainPet, catalystPet, rarityInfo) {
-            const adviceBox = document.getElementById("recoveryAdvice");
-            adviceBox.innerHTML = "";
-
-            let totalFameNeeded = 0;
-            let html = `<div class="fix-box"><h3>How to Fix This:</h3><ul>`;
-
-            if (mainPet.ability1 < rarityInfo.maxLevel) {
-                const diff = cumulativeFame(rarityInfo.maxLevel) - cumulativeFame(mainPet.ability1);
-                totalFameNeeded += diff;
-                html += `<li>Feed <b>Recipient Pet</b> to level <b>${rarityInfo.maxLevel}</b> (+${diff.toLocaleString()} FP)</li>`;
-            }
-
-            if (catalystPet.ability1 < rarityInfo.maxLevel) {
-                const diff = cumulativeFame(rarityInfo.maxLevel) - cumulativeFame(catalystPet.ability1);
-                totalFameNeeded += diff;
-                html += `<li>Feed <b>Catalyst Pet</b> to level <b>${rarityInfo.maxLevel}</b> (+${diff.toLocaleString()} FP)</li>`;
-            }
-
-            html += `</ul>
+        html += `</ul>
         <p><strong>Total FP Required:</strong>
         <span class="highlight">${totalFameNeeded.toLocaleString()} FP</span></p>
     </div>`;
 
-            adviceBox.innerHTML = html;
-        }
+        adviceBox.innerHTML = html;
+    }
 
-        function renderYardWarning(yardLevel, rarity, rarityInfo) {
-            if (yardLevel >= rarityInfo.id + 1) return;
+    function renderYardWarning(yardLevel, rarity, rarityInfo) {
+        if (yardLevel >= rarityInfo.id + 1) return;
 
-            document.getElementById("recoveryAdvice").innerHTML += `
+        document.getElementById("recoveryAdvice").innerHTML += `
         <div class="fix-box" style="border-color: var(--blue); color: #d0e8ff; background: #1a242c;">
             <h3 style="color: var(--blue)">Yard Upgrade Required</h3>
             Upgrade to the <strong>${rarity.toUpperCase()} Yard</strong><br>
             Cost: <strong>${YARD_UPGRADE_COST[rarity].toLocaleString()} Fame</strong>
         </div>
     `;
+    }
+
+    /* =========================
+       Main Entry Point
+       ========================= */
+
+    function calculate() {
+        const currentRarity = getValue("raritySelect");
+        const yardLevel = getNumber("yardSelect");
+        const rarityInfo = RARITY_DATA[currentRarity];
+
+        const mainPet = readPet("p1");
+        const catalystPet = readPet("p2");
+
+        const actualCap = calculateActualLevelCap(
+            mainPet.ability1,
+            catalystPet.ability1,
+            currentRarity
+        );
+
+        const theoreticalCap = rarityInfo.nextMaxLevel;
+
+        showElement("results");
+
+        let resultingRarity;
+
+        switch (theoreticalCap) {
+            case 100:
+                resultingRarity = "Divine";
+                break;
+            case 90:
+                resultingRarity = "Legendary";
+                break;
+            case 70:
+                resultingRarity = "Rare";
+                break;
+            default:
+                resultingRarity = "Uncommon";
         }
 
-        /* =========================
-           Main Entry Point
-           ========================= */
+        setText("resRarity", resultingRarity);
 
-        function calculate() {
-            const currentRarity = getValue("raritySelect");
-            const yardLevel = getNumber("yardSelect");
-            const rarityInfo = RARITY_DATA[currentRarity];
+        setText("resCapActual", `${actualCap} / 100`);
 
-            const mainPet = readPet("p1");
-            const catalystPet = readPet("p2");
 
-            const actualCap = calculateActualLevelCap(
-                mainPet.ability1,
-                catalystPet.ability1,
-                currentRarity
-            );
+        const [baseA1, baseA2, baseA3] = calculateBaseStats(mainPet, catalystPet);
 
-            const theoreticalCap = rarityInfo.nextMaxLevel;
+        setText("resBase", `${baseA1} / ${baseA2} / ${baseA3}`);
 
-            showElement("results");
+        setText("resFeed", `${FEED_COST_PER_TIER[currentRarity]} Fame`);
 
-            setText(
-                "resRarity",
-                theoreticalCap === 100 ? "Divine" :
-                    theoreticalCap === 90 ? "Legendary" :
-                        theoreticalCap === 70 ? "Rare" :
-                            "Uncommon"
-            );
+        const isBricked = actualCap < theoreticalCap;
+        updateStatusBanner(isBricked);
 
-            setText("resCapActual", `${actualCap} / 100`);
-            setText(
-                "resBase",
-                `${Math.floor((mainPet.ability1 + catalystPet.ability1) / 2)} / 
-         ${Math.floor((mainPet.ability2 + catalystPet.ability2) / 2)} / 
-         ${Math.floor((mainPet.ability3 + catalystPet.ability3) / 2)}`
-            );
-
-            setText("resFeed", `${FEED_COST_PER_TIER[currentRarity]} Fame`);
-
-            const isBricked = actualCap < theoreticalCap;
-            updateStatusBanner(isBricked);
-
-            if (isBricked) {
-                renderRecoveryAdvice(mainPet, catalystPet, rarityInfo);
-            }
-
-            renderYardWarning(yardLevel, currentRarity, rarityInfo);
+        if (isBricked) {
+            renderRecoveryAdvice(mainPet, catalystPet, rarityInfo);
         }
-    </script>
+
+        renderYardWarning(yardLevel, currentRarity, rarityInfo);
+    }
+</script>
 
 
 </body>
